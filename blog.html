@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - English for Global Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: #003366;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #B22222;
+            background: rgba(178, 34, 34, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #003366;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #B22222;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            color: #B22222;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card h3 {
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #003366;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #003366;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: #003366;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #003366;
+            color: #fff;
+            padding: 3rem 5% 1rem;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #B22222;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #B22222;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                left: -100%;
+                top: 60px;
+                flex-direction: column;
+                background: #003366;
+                width: 100%;
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="English for Global Success" style="height: 50px;">
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navMenu">
+                <li><a href="index.html#home">Accueil</a></li>
+                <li><a href="index.html#about">À propos</a></li>
+                <li><a href="index.html#courses">Formations</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#registration">Inscription</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="page-title">Tous nos articles</h1>
+
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #B22222, #003366);">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">25 Octobre 2025</p>
+                    <h3>5 astuces pour améliorer votre prononciation en anglais</h3>
+                    <p>Découvrez des techniques simples et efficaces pour perfectionner votre accent anglais et parler avec plus de confiance...</p>
+                    <a href="article.html?id=1" class="btn" style="margin-top: 1rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #003366, #B22222);">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">20 Octobre 2025</p>
+                    <h3>Comment enrichir son vocabulaire anglais au quotidien</h3>
+                    <p>Des méthodes pratiques pour apprendre de nouveaux mots chaque jour et les intégrer naturellement dans vos conversations...</p>
+                    <a href="article.html?id=2" class="btn" style="margin-top: 1rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #B22222, #003366);">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">15 Octobre 2025</p>
+                    <h3>L'importance de l'anglais dans le monde professionnel</h3>
+                    <p>Pourquoi maîtriser l'anglais est devenu indispensable pour réussir sa carrière professionnelle au 21ème siècle...</p>
+                    <a href="article.html?id=3" class="btn" style="margin-top: 1rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #003366, #B22222);">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">10 Octobre 2025</p>
+                    <h3>Les meilleurs podcasts pour apprendre l'anglais</h3>
+                    <p>Une sélection de podcasts anglais adaptés à tous les niveaux pour améliorer votre compréhension orale...</p>
+                    <a href="article.html?id=4" class="btn" style="margin-top: 1rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #B22222, #003366);">
+                    <i class="fas fa-film"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">05 Octobre 2025</p>
+                    <h3>Apprendre l'anglais en regardant des films</h3>
+                    <p>Comment utiliser les films et séries pour progresser efficacement en anglais tout en vous divertissant...</p>
+                    <a href="article.html?id=5" class="btn" style="margin-top: 1rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #003366, #B22222);">
+                    <i class="fas fa-pen"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">01 Octobre 2025</p>
+                    <h3>10 erreurs courantes à éviter en anglais</h3>
+                    <p>Découvrez les erreurs les plus fréquentes des francophones en anglais et comment les corriger définitivement...</p>
+                    <a href="article.html?id=6" class="btn" style="margin-top: 1rem;">Lire la suite</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>English for Global Success</h3>
+                <p>Votre partenaire pour maîtriser l'anglais et réussir à l'international.</p>
+                <div class="social-links" style="margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#home">Accueil</a></li>
+                    <li><a href="index.html#about">À propos</a></li>
+                    <li><a href="index.html#courses">Formations</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Nos formations</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#courses">Anglais Général</a></li>
+                    <li><a href="index.html#courses">Anglais Académique</a></li>
+                    <li><a href="index.html#courses">Anglais Professionnel</a></li>
+                    <li><a href="index.html#courses">Anglais Conversationnel</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Dabarakondji, Togo</p>
+                <p><i class="fas fa-phone"></i> 92 96 73 22</p>
+                <p><i class="fas fa-envelope"></i> globalsuccess910@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 English for Global Success – Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/22892967322" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

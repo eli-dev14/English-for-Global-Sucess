@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Article - English for Global Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: #003366;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #B22222;
+            background: rgba(178, 34, 34, 0.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Article Content */
+        .article-container {
+            margin-top: 100px;
+            padding: 40px 5%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 60px;
+        }
+
+        .back-link {
+            color: #B22222;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        .article-hero {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #B22222, #003366);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .blog-date {
+            color: #B22222;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-title {
+            color: #003366;
+            margin: 1rem 0 2rem;
+            font-size: 2.5rem;
+            line-height: 1.2;
+        }
+
+        .article-content h3 {
+            color: #003366;
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .article-content p {
+            margin: 1rem 0;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #F4F4F4;
+            border-left: 4px solid #B22222;
+            border-radius: 8px;
+        }
+
+        .highlight-box strong {
+            color: #B22222;
+        }
+
+        /* Footer */
+        footer {
+            background: #003366;
+            color: #fff;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #B22222;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #B22222;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                left: -100%;
+                top: 60px;
+                flex-direction: column;
+                background: #003366;
+                width: 100%;
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .article-title {
+                font-size: 2rem;
+            }
+
+            .article-hero {
+                height: 200px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="English for Global Success" style="height: 50px;">
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navMenu">
+                <li><a href="index.html#home">Accueil</a></li>
+                <li><a href="index.html#about">À propos</a></li>
+                <li><a href="index.html#courses">Formations</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="index.html#registration">Inscription</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Article Container -->
+    <div class="article-container">
+        <a href="blog.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour aux articles
+        </a>
+        <div id="articleContent"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>English for Global Success</h3>
+                <p>Votre partenaire pour maîtriser l'anglais et réussir à l'international.</p>
+                <div class="social-links" style="margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#home">Accueil</a></li>
+                    <li><a href="index.html#about">À propos</a></li>
+                    <li><a href="index.html#courses">Formations</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Nos formations</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html#courses">Anglais Général</a></li>
+                    <li><a href="index.html#courses">Anglais Académique</a></li>
+                    <li><a href="index.html#courses">Anglais Professionnel</a></li>
+                    <li><a href="index.html#courses">Anglais Conversationnel</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Dabarakondji, Togo</p>
+                <p><i class="fas fa-phone"></i> 92 96 73 22</p>
+                <p><i class="fas fa-envelope"></i> globalsuccess910@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 English for Global Success – Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/22892967322" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Articles Data
+        const articles = {
+            1: {
+                title: "5 astuces pour améliorer votre prononciation en anglais",
+                date: "25 Octobre 2025",
+                icon: "lightbulb",
+                content: `
+                    <p>La prononciation est l'un des aspects les plus importants de l'apprentissage de l'anglais. Voici cinq astuces pratiques pour vous aider à perfectionner votre accent.</p>
+                    
+                    <h3>1. Écoutez et répétez</h3>
+                    <p>L'une des meilleures façons d'améliorer votre prononciation est d'écouter attentivement des locuteurs natifs et de répéter ce qu'ils disent. Utilisez des podcasts, des vidéos YouTube, ou des films en anglais. Mettez sur pause et répétez les phrases jusqu'à ce que vous soyez à l'aise.</p>
+                    
+                    <h3>2. Enregistrez-vous</h3>
+                    <p>Enregistrez votre voix lorsque vous parlez anglais et réécoutez-vous. Cela vous permettra d'identifier vos erreurs et de suivre vos progrès au fil du temps. Comparez votre prononciation avec celle d'un natif pour repérer les différences.</p>
+                    
+                    <h3>3. Pratiquez les sons difficiles</h3>
+                    <p>Certains sons anglais n'existent pas en français. Concentrez-vous sur les sons qui vous posent problème, comme le "th", le "r" américain, ou les voyelles courtes et longues. Pratiquez-les isolément avant de les intégrer dans des mots complets.</p>
+                    
+                    <h3>4. Utilisez des virelangues (tongue twisters)</h3>
+                    <p>Les virelangues sont excellents pour améliorer votre agilité verbale et votre prononciation. Essayez "She sells seashells by the seashore" ou "Peter Piper picked a peck of pickled peppers". Répétez-les lentement au début, puis accélérez progressivement.</p>
+                    
+                    <h3>5. Parlez régulièrement</h3>
+                    <p>La pratique régulière est la clé du succès. N'ayez pas peur de faire des erreurs. Plus vous parlerez, plus votre prononciation s'améliorera naturellement. Rejoignez des groupes de conversation ou inscrivez-vous à nos cours d'anglais conversationnel !</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Astuce bonus :</strong> Chez English for Global Success, nous organisons des sessions de prononciation spéciales pour vous aider à maîtriser les sons anglais. Contactez-nous pour en savoir plus !
+                    </div>
+                `
+            },
+            2: {
+                title: "Comment enrichir son vocabulaire anglais au quotidien",
+                date: "20 Octobre 2025",
+                icon: "book-open",
+                content: `
+                    <p>Avoir un vocabulaire riche est essentiel pour communiquer efficacement en anglais. Découvrez des méthodes simples pour apprendre de nouveaux mots chaque jour.</p>
+                    
+                    <h3>Lisez régulièrement en anglais</h3>
+                    <p>La lecture est l'un des meilleurs moyens d'enrichir votre vocabulaire. Commencez par des livres adaptés à votre niveau, puis progressez vers des romans, des articles de presse ou des blogs en anglais. Notez les mots nouveaux et cherchez leur signification dans un dictionnaire bilingue.</p>
+                    
+                    <h3>Utilisez des applications mobiles</h3>
+                    <p>Des applications comme Anki, Memrise ou Quizlet vous permettent d'apprendre du vocabulaire de manière ludique et interactive. Consacrez 10 à 15 minutes par jour à réviser vos mots et vous verrez rapidement des progrès significatifs.</p>
+                    
+                    <h3>Créez des associations mentales</h3>
+                    <p>Pour mieux mémoriser un mot, associez-le à une image, une histoire ou une situation personnelle. Plus l'association est vivante et personnelle, plus vous retiendrez le mot facilement et durablement.</p>
+                    
+                    <h3>Pratiquez dans des contextes réels</h3>
+                    <p>Utilisez les nouveaux mots que vous apprenez dans des phrases réelles. Parlez-en avec vos amis, écrivez des textes ou participez à des conversations en anglais. L'utilisation active fixe le vocabulaire dans votre mémoire à long terme.</p>
+                    
+                    <h3>Apprenez par thèmes</h3>
+                    <p>Plutôt que d'apprendre des mots au hasard, regroupez-les par thèmes : la nourriture, les voyages, le travail, la santé, etc. Cela vous aidera à créer des connexions mentales et à utiliser le vocabulaire dans des situations spécifiques.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Conseil pratique :</strong> Créez un carnet de vocabulaire personnel où vous notez les nouveaux mots avec leur définition, un exemple de phrase et une image ou un dessin pour mieux les mémoriser.
+                    </div>
+                `
+            },
+            3: {
+                title: "L'importance de l'anglais dans le monde professionnel",
+                date: "15 Octobre 2025",
+                icon: "globe",
+                content: `
+                    <p>À l'ère de la mondialisation, l'anglais est devenu la langue internationale des affaires. Découvrez pourquoi maîtriser l'anglais est crucial pour votre carrière.</p>
+                    
+                    <h3>Une langue universelle</h3>
+                    <p>L'anglais est parlé par plus de 1,5 milliard de personnes dans le monde. C'est la langue officielle de nombreuses organisations internationales et multinationales. Maîtriser l'anglais vous ouvre littéralement les portes du monde entier et facilite les échanges professionnels.</p>
+                    
+                    <h3>Opportunités de carrière élargies</h3>
+                    <p>De nombreuses entreprises, qu'elles soient locales ou internationales, recherchent des employés capables de communiquer en anglais. Que vous travailliez dans le commerce, la technologie, le tourisme, la finance ou l'éducation, l'anglais est souvent un critère de sélection déterminant lors des recrutements.</p>
+                    
+                    <h3>Accès à l'information et aux ressources</h3>
+                    <p>La majorité des ressources professionnelles, des publications scientifiques, des formations en ligne et des conférences internationales sont disponibles en anglais. Maîtriser cette langue vous permet d'accéder à une mine d'informations et de rester constamment à jour dans votre domaine d'expertise.</p>
+                    
+                    <h3>Réseautage international facilité</h3>
+                    <p>L'anglais facilite grandement le réseautage avec des professionnels du monde entier. Vous pouvez participer à des conférences internationales, collaborer sur des projets globaux, développer votre réseau professionnel et créer des partenariats stratégiques avec des entreprises étrangères.</p>
+                    
+                    <h3>Meilleure rémunération garantie</h3>
+                    <p>Les études montrent systématiquement que les professionnels qui parlent couramment anglais gagnent en moyenne 20 à 30% de plus que ceux qui ne le parlent pas. C'est un investissement dans votre avenir qui rapporte vraiment !</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Prêt à booster votre carrière ?</strong> Inscrivez-vous à notre programme d'Anglais Professionnel chez English for Global Success et donnez un nouvel élan à votre vie professionnelle. Nos cours sont spécialement conçus pour les besoins du monde du travail moderne.
+                    </div>
+                `
+            },
+            4: {
+                title: "Les meilleurs podcasts pour apprendre l'anglais",
+                date: "10 Octobre 2025",
+                icon: "headphones",
+                content: `
+                    <p>Les podcasts sont un excellent moyen d'améliorer votre compréhension orale en anglais. Voici notre sélection des meilleurs podcasts adaptés à tous les niveaux.</p>
+                    
+                    <h3>Pour les débutants</h3>
+                    <p><strong>English Learning for Curious Minds</strong> - Des histoires captivantes racontées lentement et clairement. Parfait pour débuter en douceur.</p>
+                    <p><strong>6 Minute English (BBC)</strong> - Des épisodes courts et digestes sur des sujets variés avec des explications de vocabulaire.</p>
+                    
+                    <h3>Pour les intermédiaires</h3>
+                    <p><strong>The English We Speak (BBC)</strong> - Apprenez les expressions idiomatiques et le vocabulaire moderne utilisé quotidiennement.</p>
+                    <p><strong>All Ears English</strong> - Deux professeures américaines discutent de culture et d'expressions anglaises de manière naturelle.</p>
+                    
+                    <h3>Pour les avancés</h3>
+                    <p><strong>TED Talks Daily</strong> - Des conférences inspirantes sur tous les sujets imaginables, parfaites pour enrichir votre vocabulaire.</p>
+                    <p><strong>The Daily (New York Times)</strong> - Actualités et analyses approfondies pour comprendre le monde anglophone.</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Conseil d'écoute :</strong> Commencez par écouter sans sous-titres, puis réécoutez avec les transcriptions. Prenez des notes sur les mots et expressions nouveaux. L'écoute régulière est la clé du progrès !
+                    </div>
+                `
+            },
+            5: {
+                title: "Apprendre l'anglais en regardant des films",
+                date: "05 Octobre 2025",
+                icon: "film",
+                content: `
+                    <p>Les films et séries sont des outils fantastiques pour progresser en anglais tout en vous divertissant. Découvrez comment les utiliser efficacement.</p>
+                    
+                    <h3>Choisissez le bon niveau</h3>
+                    <p>Commencez par des films d'animation ou des comédies familiales si vous êtes débutant. Les dialogues y sont généralement simples et clairs. Les séries pour adolescents sont également excellentes.</p>
+                    
+                    <h3>La technique des sous-titres progressifs</h3>
+                    <p>Semaine 1 : Regardez avec sous-titres en français pour comprendre l'histoire. Semaine 2 : Sous-titres en anglais pour associer les sons aux mots. Semaine 3 : Sans sous-titres pour tester votre compréhension.</p>
+                    
+                    <h3>Prenez des notes</h3>
+                    <p>Mettez sur pause quand vous entendez une expression intéressante ou un mot nouveau. Notez-le avec son contexte. Créez des listes thématiques de vocabulaire.</p>
+                    
+                    <h3>Répétez les dialogues</h3>
+                    <p>Choisissez vos scènes préférées et répétez les dialogues à voix haute. Imitez l'intonation et le rythme des acteurs. C'est excellent pour la prononciation !</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Notre sélection :</strong> Friends (comédie), The Crown (historique), Pixar films (animation), Breaking Bad (drame). Variez les genres pour diversifier votre vocabulaire !
+                    </div>
+                `
+            },
+            6: {
+                title: "10 erreurs courantes à éviter en anglais",
+                date: "01 Octobre 2025",
+                icon: "pen",
+                content: `
+                    <p>Les francophones font souvent les mêmes erreurs en anglais. Découvrez les plus fréquentes et comment les corriger.</p>
+                    
+                    <h3>1. Confondre "Actually" et "Currently"</h3>
+                    <p>❌ "Actually, I work in marketing" (pour dire maintenant)<br>✅ "Currently, I work in marketing" - Actually signifie "en fait", pas "actuellement".</p>
+                    
+                    <h3>2. Oublier le "s" à la 3ème personne</h3>
+                    <p>❌ "He go to school"<br>✅ "He goes to school" - N'oubliez jamais ce "s" !</p>
+                    
+                    <h3>3. Utiliser "says" au lieu de "tells"</h3>
+                    <p>❌ "He says me that..."<br>✅ "He tells me that..." ou "He says that..." - "Say" ne prend pas d'objet direct.</p>
+                    
+                    <h3>4. Les faux-amis classiques</h3>
+                    <p>"Sensible" ne signifie pas "sensible" mais "raisonnable". "Eventually" signifie "finalement", pas "éventuellement". Attention aux pièges !</p>
+                    
+                    <h3>5. La double négation</h3>
+                    <p>❌ "I don't have nothing"<br>✅ "I don't have anything" ou "I have nothing" - Choisissez l'un ou l'autre !</p>
+                    
+                    <h3>6. Confondre "make" et "do"</h3>
+                    <p>❌ "I make my homework"<br>✅ "I do my homework" - "Make" pour créer, "do" pour les tâches.</p>
+                    
+                    <h3>7. Mauvais usage de "for" et "since"</h3>
+                    <p>❌ "I live here since 5 years"<br>✅ "I've lived here for 5 years" ou "I've lived here since 2020"</p>
+                    
+                    <h3>8. Oublier l'auxiliaire dans les questions</h3>
+                    <p>❌ "You speak English?"<br>✅ "Do you speak English?" - L'auxiliaire est obligatoire !</p>
+                    
+                    <h3>9. Utiliser "very much" incorrectement</h3>
+                    <p>❌ "I very much like pizza"<br>✅ "I like pizza very much" ou "I really like pizza"</p>
+                    
+                    <h3>10. Confondre "lend" et "borrow"</h3>
+                    <p>❌ "Can you borrow me your pen?"<br>✅ "Can you lend me your pen?" ou "Can I borrow your pen?"</p>
+                    
+                    <div class="highlight-box">
+                        <strong>Besoin d'aide ?</strong> Nos formateurs chez English for Global Success identifient vos erreurs récurrentes et vous aident à les corriger définitivement. Rejoignez-nous !
+                    </div>
+                `
+            }
+        };
+
+        // Load article based on URL parameter
+        function loadArticle() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const articleId = urlParams.get('id');
+            
+            if (articleId && articles[articleId]) {
+                const article = articles[articleId];
+                const articleContent = document.getElementById('articleContent');
+                
+                articleContent.innerHTML = `
+                    <div class="article-hero">
+                        <i class="fas fa-${article.icon}"></i>
+                    </div>
+                    <p class="blog-date">${article.date}</p>
+                    <h1 class="article-title">${article.title}</h1>
+                    <div class="article-content">
+                        ${article.content}
+                    </div>
+                `;
+                
+                document.getElementById('pageTitle').textContent = article.title + ' - English for Global Success';
+            } else {
+                document.getElementById('articleContent').innerHTML = `
+                    <p>Article non trouvé. <a href="blog.html" style="color: #B22222;">Retour au blog</a></p>
+                `;
+            }
+        }
+
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Load article on page load
+        loadArticle();
+    </script>
+</body>
+</html>

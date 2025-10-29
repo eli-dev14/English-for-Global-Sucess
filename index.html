@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English for Global Success - Apprendre l'anglais à Dabarakondji, Togo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: #003366;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            color: #B22222;
+            background: rgba(178, 34, 34, 0.1);
+        }
+
+        nav a.active {
+            background: #B22222;
+            color: #fff;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #B22222 0%, #003366 100%);
+            color: #fff;
+            padding: 150px 5% 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #B22222;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #B22222;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(178, 34, 34, 0.3);
+        }
+
+        .btn-secondary {
+            background: #003366;
+            border-color: #003366;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #003366;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #B22222;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: #F4F4F4;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #B22222;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        #about {
+            background: #F4F4F4;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h3 {
+            color: #003366;
+            margin: 2rem 0 1rem;
+        }
+
+        .vision-quote {
+            font-style: italic;
+            color: #B22222;
+            font-size: 1.1rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-left: 4px solid #B22222;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        /* Courses */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: #fff;
+            border: 2px solid #F4F4F4;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .course-card:hover {
+            border-color: #B22222;
+            box-shadow: 0 10px 30px rgba(178, 34, 34, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .course-card h3 {
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        .course-info {
+            background: #F4F4F4;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+
+        .course-info p {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .location-notice {
+            text-align: center;
+            color: #B22222;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #FFF5F5;
+            border-radius: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #B22222;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Blog */
+        #blog {
+            background: #F4F4F4;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-date {
+            color: #B22222;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card h3 {
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        /* Forms */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #003366;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #F4F4F4;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #B22222;
+        }
+
+        .contact-info {
+            background: #F4F4F4;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #B22222;
+        }
+
+        .alert {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #003366;
+            color: #fff;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #B22222;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #B22222;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                left: -100%;
+                top: 60px;
+                flex-direction: column;
+                background: #003366;
+                width: 100%;
+                padding: 2rem;
+                transition: left 0.3s;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <img src="logo.png" alt="English for Global Success" style="height: 50px;">
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#home" class="nav-link">Accueil</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#courses" class="nav-link">Formations</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="#registration" class="nav-link">Inscription</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME / HERO SECTION -->
+    <section id="home" class="hero">
+        <h1>Apprenez à parler anglais couramment et avec confiance !</h1>
+        <p>Formation 100% présentiel à Dabarakondji, Togo</p>
+        <a href="#registration" class="btn">S'inscrire maintenant</a>
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section>
+        <h2>Notre Mission</h2>
+        <p style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+            Chez English for Global Success, nous formons des étudiants, des professionnels et toute personne souhaitant maîtriser l'anglais dans un environnement motivant et professionnel. Notre méthode pratique et immersive garantit des résultats concrets.
+        </p>
+
+        <!-- Why Choose Us -->
+        <div style="margin-top: 4rem;">
+            <h2>Pourquoi nous choisir ?</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Petits groupes</h3>
+                    <p>Des classes réduites pour un apprentissage personnalisé et efficace</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Formateurs qualifiés</h3>
+                    <p>Une équipe expérimentée et passionnée par l'enseignement</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comment-dots"></i>
+                    <h3>Méthode 100% pratique</h3>
+                    <p>Apprentissage par la conversation et mises en situation réelles</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Ambiance motivante</h3>
+                    <p>Un environnement professionnel stimulant pour progresser rapidement</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div style="margin-top: 4rem;">
+            <h2>Ce que disent nos apprenants</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>« Grâce à English for Global Success, j'ai pu décrocher mon stage à l'international. Les cours pratiques m'ont donné confiance en moi ! »</p>
+                    <div class="testimonial-author">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #B22222; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">A</div>
+                        <div>
+                            <strong>Akossiwa</strong>
+                            <p style="font-size: 0.9rem; color: #666;">Étudiante</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>« Une expérience formidable ! Les formateurs sont à l'écoute et la méthode est vraiment efficace. Je recommande vivement ! »</p>
+                    <div class="testimonial-author">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #003366; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">K</div>
+                        <div>
+                            <strong>Kofi</strong>
+                            <p style="font-size: 0.9rem; color: #666;">Professionnel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>« J'ai progressé plus en 3 mois qu'en 5 ans d'anglais scolaire. L'immersion et la pratique font toute la différence ! »</p>
+                    <div class="testimonial-author">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: #B22222; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">E</div>
+                        <div>
+                            <strong>Esinam</strong>
+                            <p style="font-size: 0.9rem; color: #666;">Entrepreneur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>À propos de nous</h2>
+        <div class="about-content">
+            <h3>Notre Histoire</h3>
+            <p>English for Global Success a été créé avec une vision claire : offrir aux jeunes togolais et à tous ceux qui souhaitent maîtriser l'anglais un espace d'apprentissage dynamique, pratique et efficace. Situé à Dabarakondji, à côté du CEG, notre centre est devenu une référence en matière d'enseignement de qualité.</p>
+
+            <h3>Notre Vision</h3>
+            <div class="vision-quote">
+                « Faire du Togo une nation de jeunes capables de s'exprimer avec aisance en anglais. »
+            </div>
+
+            <h3>Notre Méthodologie</h3>
+            <p>Nous croyons fermement que la meilleure façon d'apprendre l'anglais est de le parler. C'est pourquoi notre approche pédagogique repose sur l'apprentissage par la conversation, les mises en situation réelles, les jeux de rôle et les interactions constantes. Nos cours sont structurés pour vous immerger dans la langue et développer votre confiance dès les premières séances.</p>
+
+            <h3>Notre Équipe</h3>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Formateurs expérimentés</h3>
+                    <p>Des enseignants qualifiés avec plusieurs années d'expérience dans l'enseignement de l'anglais</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Certifications internationales</h3>
+                    <p>Notre équipe possède des certifications reconnues internationalement</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Passion pour l'enseignement</h3>
+                    <p>Des formateurs dévoués qui mettent tout en œuvre pour votre réussite</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section id="courses">
+        <h2>Nos Formations</h2>
+        <p class="location-notice">
+            🔹 Tous les cours se déroulent uniquement en présentiel à Dabarakondji, Togo
+        </p>
+        <div class="courses-grid">
+            <div class="course-card">
+                <h3><i class="fas fa-book" style="color: #B22222;"></i> Anglais Général</h3>
+                <p>Un programme complet pour maîtriser les bases de l'anglais et développer vos compétences en communication quotidienne.</p>
+                <div class="course-info">
+                    <p><strong>Durée :</strong> 3 mois</p>
+                    <p><strong>Horaires :</strong> Lun-Mer-Ven (17h-19h)</p>
+                    <p><strong>Niveau :</strong> Débutant à Intermédiaire</p>
+                </div>
+                <a href="#registration" class="btn" style="margin-top: 1rem;">S'inscrire à ce module</a>
+            </div>
+
+            <div class="course-card">
+                <h3><i class="fas fa-graduation-cap" style="color: #B22222;"></i> Anglais Académique</h3>
+                <p>Préparez-vous aux examens, rédigez des dissertations et améliorez votre anglais scolaire ou universitaire.</p>
+                <div class="course-info">
+                    <p><strong>Durée :</strong> 4 mois</p>
+                    <p><strong>Horaires :</strong> Mar-Jeu (18h-20h)</p>
+                    <p><strong>Niveau :</strong> Intermédiaire à Avancé</p>
+                </div>
+                <a href="#registration" class="btn" style="margin-top: 1rem;">S'inscrire à ce module</a>
+            </div>
+
+            <div class="course-card">
+                <h3><i class="fas fa-briefcase" style="color: #B22222;"></i> Anglais Professionnel</h3>
+                <p>Développez vos compétences linguistiques pour le monde du travail : réunions, présentations, emails professionnels.</p>
+                <div class="course-info">
+                    <p><strong>Durée :</strong> 3 mois</p>
+                    <p><strong>Horaires :</strong> Sam (9h-12h)</p>
+                    <p><strong>Niveau :</strong> Intermédiaire à Avancé</p>
+                </div>
+                <a href="#registration" class="btn" style="margin-top: 1rem;">S'inscrire à ce module</a>
+            </div>
+
+            <div class="course-card">
+                <h3><i class="fas fa-comments" style="color: #B22222;"></i> Anglais Conversationnel</h3>
+                <p>Pratiquez l'anglais oral de manière intensive pour gagner en fluidité et en confiance dans vos conversations.</p>
+                <div class="course-info">
+                    <p><strong>Durée :</strong> 2 mois</p>
+                    <p><strong>Horaires :</strong> Mer-Ven (19h-21h)</p>
+                    <p><strong>Niveau :</strong> Tous niveaux</p>
+                </div>
+                <a href="#registration" class="btn" style="margin-top: 1rem;">S'inscrire à ce module</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section id="blog">
+        <h2>Nos articles et conseils pour progresser en anglais</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #B22222, #003366);">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">25 Octobre 2025</p>
+                    <h3>5 astuces pour améliorer votre prononciation en anglais</h3>
+                    <p>Découvrez des techniques simples et efficaces pour perfectionner votre accent anglais et parler avec plus de confiance...</p>
+                    <a href="article.html?id=1" class="btn btn-secondary" style="margin-top: 1rem; padding: 10px 25px; font-size: 0.9rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #003366, #B22222);">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">20 Octobre 2025</p>
+                    <h3>Comment enrichir son vocabulaire anglais au quotidien</h3>
+                    <p>Des méthodes pratiques pour apprendre de nouveaux mots chaque jour et les intégrer naturellement dans vos conversations...</p>
+                    <a href="article.html?id=2" class="btn btn-secondary" style="margin-top: 1rem; padding: 10px 25px; font-size: 0.9rem;">Lire la suite</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image" style="background: linear-gradient(135deg, #B22222, #003366);">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="blog-content">
+                    <p class="blog-date">15 Octobre 2025</p>
+                    <h3>L'importance de l'anglais dans le monde professionnel</h3>
+                    <p>Pourquoi maîtriser l'anglais est devenu indispensable pour réussir sa carrière professionnelle au 21ème siècle...</p>
+                    <a href="article.html?id=3" class="btn btn-secondary" style="margin-top: 1rem; padding: 10px 25px; font-size: 0.9rem;">Lire la suite</a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="blog.html" class="btn">Voir tous les articles</a>
+        </div>
+    </section>
+
+    <!-- REGISTRATION SECTION -->
+    <section id="registration">
+        <h2>Inscrivez-vous maintenant</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <form id="registrationForm" onsubmit="handleRegistration(event)">
+                <div class="form-group">
+                    <label>Nom et Prénom *</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Numéro WhatsApp *</label>
+                    <input type="tel" id="whatsapp" placeholder="Ex: 92 96 73 22" required>
+                </div>
+                <div class="form-group">
+                    <label>Choisissez votre module *</label>
+                    <select id="module" required>
+                        <option value="">-- Sélectionnez un module --</option>
+                        <option value="Anglais Général">Anglais Général</option>
+                        <option value="Anglais Académique">Anglais Académique</option>
+                        <option value="Anglais Professionnel">Anglais Professionnel</option>
+                        <option value="Anglais Conversationnel">Anglais Conversationnel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Votre niveau d'anglais *</label>
+                    <select id="level" required>
+                        <option value="">-- Sélectionnez votre niveau --</option>
+                        <option value="Débutant">Débutant</option>
+                        <option value="Intermédiaire">Intermédiaire</option>
+                        <option value="Avancé">Avancé</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Envoyer ma demande</button>
+            </form>
+            <div id="successAlert" class="alert">
+                ✅ Votre demande d'inscription a été envoyée avec succès ! Nous vous contactons très bientôt.
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contactez-nous</h2>
+        <div class="contact-container">
+            <div>
+                <h3 style="color: #003366; margin-bottom: 1.5rem;">Envoyez-nous un message</h3>
+                <form id="contactForm" onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label>Nom complet *</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Envoyer</button>
+                </form>
+                <div id="contactAlert" class="alert">
+                    ✅ Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.
+                </div>
+            </div>
+            <div class="contact-info">
+                <h3 style="color: #003366; margin-bottom: 1.5rem;">Nos coordonnées</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Adresse</strong>
+                        <p>Dabarakondji, à côté du CEG<br>Togo</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Téléphone</strong>
+                        <p>92 96 73 22 / 97 90 92 53</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>globalsuccess910@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horaires d'ouverture</strong>
+                        <p>Lundi - Samedi : 8h - 20h</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">Suivez-nous</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.8147!2d1.2133!3d6.1754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTAnMzEuNCJOIDHCsDEyJzQ4LjAiRQ!5e0!3m2!1sfr!2stg!4v1234567890" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>English for Global Success</h3>
+                <p>Votre partenaire pour maîtriser l'anglais et réussir à l'international.</p>
+                <div class="social-links" style="margin-top: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#courses">Formations</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Nos formations</h3>
+                <ul class="footer-links">
+                    <li><a href="#courses">Anglais Général</a></li>
+                    <li><a href="#courses">Anglais Académique</a></li>
+                    <li><a href="#courses">Anglais Professionnel</a></li>
+                    <li><a href="#courses">Anglais Conversationnel</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Dabarakondji, Togo</p>
+                <p><i class="fas fa-phone"></i> 92 96 73 22</p>
+                <p><i class="fas fa-envelope"></i> globalsuccess910@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 English for Global Success – Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/22892967322" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Navigation Active State
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const navMenu = document.getElementById('navMenu');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Form Handlers
+        function handleRegistration(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+            const module = document.getElementById('module').value;
+            const level = document.getElementById('level').value;
+            
+            const alert = document.getElementById('successAlert');
+            alert.style.display = 'block';
+            
+            document.getElementById('registrationForm').reset();
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            const alert = document.getElementById('contactAlert');
+            alert.style.display = 'block';
+            
+            document.getElementById('contactForm').reset();
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
