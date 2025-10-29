@@ -973,40 +973,63 @@
 
         // Form Handlers
         function handleRegistration(event) {
-            event.preventDefault();
-            
-            const fullName = document.getElementById('fullName').value;
-            const whatsapp = document.getElementById('whatsapp').value;
-            const module = document.getElementById('module').value;
-            const level = document.getElementById('level').value;
-            
-            const alert = document.getElementById('successAlert');
-            alert.style.display = 'block';
-            
-            document.getElementById('registrationForm').reset();
-            
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 5000);
-        }
+        event.preventDefault();
+    
+        const fullName = document.getElementById('fullName').value;
+        const whatsapp = document.getElementById('whatsapp').value;
+        const module = document.getElementById('module').value;
+        const level = document.getElementById('level').value;
+    
+        // Créer le message pré-rempli
+        const message = `Bonjour English for Global Success,
 
-        function handleContact(event) {
-            event.preventDefault();
-            
-            const name = document.getElementById('contactName').value;
-            const email = document.getElementById('contactEmail').value;
-            const message = document.getElementById('contactMessage').value;
-            
-            const alert = document.getElementById('contactAlert');
-            alert.style.display = 'block';
-            
-            document.getElementById('contactForm').reset();
-            
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 5000);
-        }
+        Je souhaite m'inscrire à vos cours d'anglais.
+
+        📝 Mes informations :
+        - Nom : ${fullName}
+        - WhatsApp : ${whatsapp}
+        - Module choisi : ${module}
+        - Niveau : ${level}
+
+        Merci de me recontacter pour finaliser mon inscription.`;
+    
+        // Encoder le message pour l'URL
+        const encodedMessage = encodeURIComponent(message);
+    
+        // Rediriger vers WhatsApp (remplacez 22892967322 par votre numéro)
+        window.open(`https://wa.me/22892967322?text=${encodedMessage}`, '_blank');
+    
+        // Optionnel : réinitialiser le formulaire
+        document.getElementById('registrationForm').reset();
+    }
+    
+    function handleContact(event) {
+        event.preventDefault();
+    
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const messageText = document.getElementById('contactMessage').value;
+    
+        // Créer le message pré-rempli
+        const message = `Bonjour English for Global Success,
+
+        📧 Message de : ${name}
+        ✉️ Email : ${email}
+
+        Message :
+        ${messageText}`;
+    
+        // Encoder le message pour l'URL
+        const encodedMessage = encodeURIComponent(message);
+    
+        // Rediriger vers WhatsApp
+        window.open(`https://wa.me/22892967322?text=${encodedMessage}`, '_blank');
+    
+        // Réinitialiser le formulaire
+        document.getElementById('contactForm').reset();
+    }
     </script>
 </body>
 
 </html>
+
